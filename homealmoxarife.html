@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>InovAlmox - Almoxarife</title>
+  <link rel="stylesheet" href="stylealmoxarife.css" />
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <h1>InovAlmox <span>- Almoxarife</span></h1>
+      <nav class="tabs">
+        <button class="tab active" data-target="#tab-solicitacoes">Solicitações</button>
+        <button class="tab" data-target="#tab-estoque">Estoque</button>
+        <button class="tab" data-target="#tab-saida">Saída Manual</button>
+        <button class="tab" data-target="#tab-historico">Histórico</button>
+      </nav>
+    </header>
+
+    <main class="content">
+      <section id="tab-solicitacoes" class="panel active">
+        <div class="card">
+          <h2>Solicitações Pendentes</h2>
+          <div id="solicitacoesVazias" class="muted" style="display:none">Nenhuma solicitação pendente.</div>
+          <div class="table-wrap">
+            <table class="tbl">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Data</th>
+                  <th>Necessidade</th>
+                  <th>Itens</th>
+                  <th>Ações</th>
+                </tr>
+              </thead>
+              <tbody id="tbodySolicitacoes"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+      <section id="tab-estoque" class="panel">
+        <div class="grid">
+          <div class="card">
+            <h2>Estoque</h2>
+            <div class="form-row">
+              <input id="buscaEstoque" type="text" placeholder="Buscar por código ou nome..." />
+              <button id="btnBuscarEstoque">Buscar</button>
+            </div>
+            <div class="table-wrap">
+              <table class="tbl">
+                <thead>
+                  <tr>
+                    <th>Código</th>
+                    <th>Nome</th>
+                    <th>Qtd.</th>
+                    <th>Localização</th>
+                  </tr>
+                </thead>
+                <tbody id="tbodyEstoque"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2>Inserir Nova Peça</h2>
+            <div class="form-col">
+              <label>Código</label>
+              <input id="novoCodigo" type="text" placeholder="Ex.: 123" />
+              <label>Nome</label>
+              <input id="novoNome" type="text" placeholder="Ex.: Parafuso 8mm" />
+              <label>Quantidade</label>
+              <input id="novoQtd" type="number" min="0" placeholder="Ex.: 50" />
+              <label>Localização</label>
+              <input id="novoLocal" type="text" placeholder="Ex.: Prateleira A-1" />
+              <button id="btnInserir">Adicionar / Somar ao Estoque</button>
+              <div id="msgInserir" class="muted"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="tab-saida" class="panel">
+        <div class="card">
+          <h2>Saída Manual</h2>
+          <div class="form-grid-2">
+            <div class="form-col">
+              <label>Código da Peça</label>
+              <input id="saidaCodigo" type="text" placeholder="Ex.: 123" />
+            </div>
+            <div class="form-col">
+              <label>Quantidade</label>
+              <input id="saidaQtd" type="number" min="1" placeholder="Ex.: 2" />
+            </div>
+            <div class="form-col wide">
+              <label>Motivo/Observação</label>
+              <input id="saidaObs" type="text" placeholder="Ex.: Entrega direta ao setor X" />
+            </div>
+          </div>
+          <button id="btnBaixaManual">Dar Baixa</button>
+          <div id="msgSaida" class="muted"></div>
+        </div>
+      </section>
+      <section id="tab-historico" class="panel">
+        <div class="card">
+          <h2>Histórico de Movimentações</h2>
+          <div class="table-wrap">
+            <table class="tbl">
+              <thead>
+                <tr>
+                  <th>Data</th>
+                  <th>Tipo</th>
+                  <th>Descrição</th>
+                  <th>Detalhes</th>
+                </tr>
+              </thead>
+              <tbody id="tbodyHistorico"></tbody>
+            </table>
+          </div>
+          <div class="actions-right">
+            <button id="btnLimparHistorico" class="danger">Limpar Histórico</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+   <footer class="foot">
+  <button id="btnSair" class="ghost">⬅ Sair</button>
+</footer>
+
+  <script src="scriptalmoxarife.js"></script>
+</body>
+</html>

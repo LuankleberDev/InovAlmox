@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>InovAlmox - Login</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <div class="login-section">
+      <h1 class="logo" id="tituloLogo">InovAlmox</h1>
+      <h2>Login</h2>
+      <form id="loginForm">
+        <label for="codigo">CDU</label>
+        <input type="text" id="codigo" placeholder="Digite seu código de usuário">
+
+        <label for="senha">Senha</label>
+        <input type="password" id="senha" placeholder="Digite sua senha">
+
+        <div class="options">
+          <label><input type="checkbox">Lembrar-me</label>
+          <a href="#">Esqueceu a senha?</a>
+        </div>
+
+        <button type="submit">Entrar</button>
+        <p id="loginMessage" class="message"></p>
+      </form>
+    </div>
+    <div class="image-section">
+      <img id="perfilImg" src="" alt="Imagem do Perfil">
+    </div>
+  </div>
+
+  <script src="scriptlogin.js"></script>
+  <script>
+    const perfil = localStorage.getItem("perfilSelecionado") || "Usuário";
+
+    document.getElementById("tituloLogo").textContent = `InovAlmox - ${perfil}`;
+
+    const imagensPerfil = {
+      "Colaborador": "colaborador.png",
+      "Almoxarife": "almoxarife.png",
+      "Administrador": "admin.png",
+      "Usuário": "padrao.png" // fallback
+    };
+    
+    document.getElementById("perfilImg").src = imagensPerfil[perfil];
+  </script>
+</body>
+</html>

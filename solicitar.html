@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Solicitar Peça - Colaborador</title>
+  <link rel="stylesheet" href="stylesolic.css">
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: url("fundohome.png") no-repeat center center fixed;
+      background-size: cover;
+      color: #fff;
+    }
+  </style>
+</head>
+<body>
+  <div class="solicitar-container">
+    <div class="solicitar-card">
+      <h1>Solicitação de Peça</h1>
+
+      <div class="form-group">
+        <label for="busca">Buscar Peça</label>
+        <input type="text" id="busca" placeholder="Digite o código ou nome da peça">
+        <button onclick="buscarPeca()">Buscar</button>
+      </div>
+
+      <div id="resultadoBusca"></div>
+
+      <div class="form-group">
+        <label for="necessidade">Necessidade do Pedido</label>
+        <select id="necessidade">
+          <option value="">Selecione...</option>
+          <option value="Pronta aplicação">Pronta aplicação</option>
+          <option value="Estoque rotativo baixo">Estoque rotativo baixo</option>
+          <option value="Futuro uso da peça">Futuro uso da peça</option>
+        </select>
+      </div>
+
+     <h3 id="carrinho-titulo">Carrinho</h3>
+     <ul id="carrinho"></ul>
+     <button class="enviar-btn" onclick="enviarSolicitacao()">Enviar Solicitação</button>
+
+      <div class="voltar">
+        <button onclick="location.href='homecolaborador.html'">⬅ Voltar</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="scriptsolic.js"></script>
+</body>
+</html>

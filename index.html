@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>InovAlmox - Seletor de Perfil</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <div class="login-section">
+      <h1 class="logo">InovAlmox</h1>
+      <h2>Selecione seu Perfil</h2>
+      <div class="profiles">
+        <button onclick="selecionarPerfil('Colaborador')">Colaborador</button>
+        <button onclick="selecionarPerfil('Almoxarife')">Almoxarife</button>
+        <button onclick="selecionarPerfil('Administrador')">Administrador</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function selecionarPerfil(perfil) {
+      localStorage.setItem("perfilSelecionado", perfil);
+      window.location.href = "login.html";
+    }
+  </script>
+</body>
+</html>

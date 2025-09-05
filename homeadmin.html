@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - Administrador</title>
+  <link rel="stylesheet" href="styleadmin.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Dashboard - Administrador</h1>
+  </header>
+
+  <main>
+    <section class="cards">
+      <div class="card">
+        <h2>Total de Peças</h2>
+        <p id="totalPecas">0</p>
+      </div>
+      <div class="card">
+        <h2>Solicitações</h2>
+        <p id="totalSolicitacoes">0</p>
+      </div>
+      <div class="card">
+        <h2>Entradas</h2>
+        <p id="totalEntradas">0</p>
+      </div>
+      <div class="card">
+        <h2>Saídas</h2>
+        <p id="totalSaidas">0</p>
+      </div>
+    </section>
+    <section class="dashboard-grid">
+      <div class="grafico">
+        <h2>Rotatividade de Peças</h2>
+        <div class="grafico-container">
+          <canvas id="graficoRotatividade"></canvas>
+        </div>
+      </div>
+
+      <div class="financeiro">
+        <h2>Visão Financeira</h2>
+        <div class="finance-cards">
+          <div class="card negativo">
+            <h3>Custos</h3>
+            <p id="custos">R$ 0</p>
+          </div>
+          <div class="card positivo">
+            <h3>Receitas</h3>
+            <p id="receitas">R$ 0</p>
+          </div>
+          <div class="card saldo">
+            <h3>Saldo</h3>
+            <p id="saldo">R$ 0</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="movimentacoes">
+      <h2>Movimentações Recentes</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Peça</th>
+            <th>Tipo</th>
+            <th>Quantidade</th>
+            <th>Data</th>
+          </tr>
+        </thead>
+        <tbody id="tabelaMovimentacoes">
+        </tbody>
+      </table>
+      <footer>
+        <button id="btnSair" class="btn-sair">⬅ Sair</button>
+      </footer>
+    </section>
+  </main>
+
+  <script src="scriptadmin.js"></script>
+</body>
+</html>

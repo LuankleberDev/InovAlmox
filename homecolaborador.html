@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>InovAlmox - Home Colaborador</title>
+  <link rel="stylesheet" href="stylehome.css">
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: url("fundohome.png") no-repeat center center fixed;
+      background-size: cover; /* cobre toda a tela */
+      color: #fff;
+    }
+  </style>
+</head>
+<body>
+  <div class="home-container">
+    <div class="home-card">
+      <h1 id="tituloColab">InovAlmox - Colaborador</h1>
+
+      <div class="menu-buttons">
+        <button onclick="navegar('solicitar')">Solicitar Peça</button>
+        <button onclick="window.location.href='historico.html'">Histórico</button>
+        <button onclick="navegar('camera')">Câmera de Busca</button>
+        <button onclick="sair()">Sair</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="scripthome.js"></script>
+</body>
+</html>
